@@ -2,7 +2,10 @@ const sqlite3 = require('sqlite3').verbose();
 const path = require('path');
 const fs = require('fs-extra');
 
-const dbPath = path.join(__dirname, '../../data/invoices.db');
+// Vercel环境使用/tmp目录，本地使用data目录
+const dbPath = process.env.VERCEL 
+  ? '/tmp/invoices.db'
+  : path.join(__dirname, '../../data/invoices.db');
 const dbDir = path.dirname(dbPath);
 
 // 确保数据目录存在

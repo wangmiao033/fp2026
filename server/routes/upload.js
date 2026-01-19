@@ -8,9 +8,16 @@ const { extractInvoiceInfo } = require('../utils/pdfParser');
 const router = express.Router();
 
 // 配置multer用于文件上传
+// Vercel环境使用/tmp目录，本地使用uploads目录
+const getUploadsDir = () => {
+  return process.env.VERCEL 
+    ? '/tmp/uploads'
+    : path.join(__dirname, '../../uploads');
+};
+
 const storage = multer.diskStorage({
   destination: (req, file, cb) => {
-    const uploadsDir = path.join(__dirname, '../../uploads');
+    const uploadsDir = getUploadsDir();
     fs.ensureDirSync(uploadsDir);
     cb(null, uploadsDir);
   },
